@@ -92,3 +92,11 @@ those are is local configuration, deliberately not recorded in this repo.
   a missing id. Tool output files are as irregular as ledgers.
 - **Publishing** — releasing to PyPI or changing repository visibility — is the
   owner's decision, never automatic.
+
+## Foldery robocze: informuj, pytaj, sprzątaj (reguła globalna Janusza, 2026-10-06)
+
+Pełna reguła jest w `~/.claude/CLAUDE.md` (Claude) i `~/.codex/AGENTS.md` (Codex), w sekcji „Foldery robocze”. W skrócie:
+
+- Nowy folder roboczy (kopia `git worktree`, klon, katalog tymczasowy w `~/localhost`, kopia subagenta) tworzysz tylko wtedy, gdy musisz. **Od razu mówisz o nim Januszowi:** ścieżka, po co i na jakiej gałęzi. Pliki tymczasowe trzymasz w scratchpadzie albo w `/tmp`.
+- Po skończeniu pracy scalasz zmiany do `main` zgodnie z zasadami git tego projektu. **W raporcie końcowym wymieniasz utworzone foldery i pytasz, czy je usunąć, czy zostawić.** Sesje bez człowieka (crony, `claude -p`, `codex exec`) po scaleniu same usuwają swój folder i piszą o tym w raporcie.
+- Nie usuwasz własnego `cwd`, folderu z niezacommitowanymi zmianami ani folderu, w którym pracuje inna sesja. Niescaloną pracę zostawiasz na gałęzi wypchniętej na `origin` i zgłaszasz Januszowi.
