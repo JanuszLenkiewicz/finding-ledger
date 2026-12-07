@@ -100,3 +100,9 @@ Pełna reguła jest w `~/.claude/CLAUDE.md` (Claude) i `~/.codex/AGENTS.md` (Cod
 - Nowy folder roboczy (kopia `git worktree`, klon, katalog tymczasowy w `~/localhost`, kopia subagenta) tworzysz tylko wtedy, gdy musisz. **Od razu mówisz o nim Januszowi:** ścieżka, po co i na jakiej gałęzi. Pliki tymczasowe trzymasz w scratchpadzie albo w `/tmp`.
 - Po skończeniu pracy scalasz zmiany do `main` zgodnie z zasadami git tego projektu. **W raporcie końcowym wymieniasz utworzone foldery i pytasz, czy je usunąć, czy zostawić.** Sesje bez człowieka (crony, `claude -p`, `codex exec`) po scaleniu same usuwają swój folder i piszą o tym w raporcie.
 - Nie usuwasz własnego `cwd`, folderu z niezacommitowanymi zmianami ani folderu, w którym pracuje inna sesja. Niescaloną pracę zostawiasz na gałęzi wypchniętej na `origin` i zgłaszasz Januszowi.
+
+## ⛔ Sprzątanie tymczasowych gałęzi i worktree (decyzja Janusza 7.12.2026)
+
+Po scaleniu (`merge`) gałęzi tymczasowej lub roboczej do `main` albo gdy gałąź przestaje być potrzebna, **usuwaj ją od razu bez pytania Janusza** (`git branch -d <gałąź>`, a dla worktree najpierw `git worktree remove <ścieżka>`).
+- Usuwaj wyłącznie gałęzie już scalone z `main` (lub wyraźnie porzucone w tej samej sesji) oraz worktree z czystym `git status`, w których nie pracuje inny wątek/proces.
+- Nie pytaj Janusza o zgodę na posprzątanie własnej, niepotrzebnej już gałęzi — sprzątaj automatycznie na końcu zadania. Nigdy nie usuwaj `main` ani cudzych niescalonych gałęzi.

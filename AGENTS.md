@@ -241,3 +241,9 @@ that only when the human has seen what you are about to write or send.
 - **Do not delete items.** Use `retract` or `fixed`.
 - Write operations change files in someone's repository: run them when the
   task calls for it, and report exactly which signatures you touched.
+
+## ⛔ Sprzątanie tymczasowych gałęzi i worktree (decyzja Janusza 7.12.2026)
+
+Po scaleniu (`merge`) gałęzi tymczasowej lub roboczej do `main` albo gdy gałąź przestaje być potrzebna, **usuwaj ją od razu bez pytania Janusza** (`git branch -d <gałąź>`, a dla worktree najpierw `git worktree remove <ścieżka>`).
+- Usuwaj wyłącznie gałęzie już scalone z `main` (lub wyraźnie porzucone w tej samej sesji) oraz worktree z czystym `git status`, w których nie pracuje inny wątek/proces.
+- Nie pytaj Janusza o zgodę na posprzątanie własnej, niepotrzebnej już gałęzi — sprzątaj automatycznie na końcu zadania. Nigdy nie usuwaj `main` ani cudzych niescalonych gałęzi.
