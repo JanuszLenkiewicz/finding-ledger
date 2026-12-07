@@ -352,3 +352,10 @@ Pełna reguła jest w `~/.claude/CLAUDE.md` (Claude) i `~/.codex/AGENTS.md` (Cod
 Po scaleniu (`merge`) gałęzi tymczasowej lub roboczej do `main` albo gdy gałąź przestaje być potrzebna, **usuwaj ją od razu bez pytania Janusza** (`git branch -d <gałąź>`, a dla worktree najpierw `git worktree remove <ścieżka>`).
 - Usuwaj wyłącznie gałęzie już scalone z `main` (lub wyraźnie porzucone w tej samej sesji) oraz worktree z czystym `git status`, w których nie pracuje inny wątek/proces.
 - Nie pytaj Janusza o zgodę na posprzątanie własnej, niepotrzebnej już gałęzi — sprzątaj automatycznie na końcu zadania. Nigdy nie usuwaj `main` ani cudzych niescalonych gałęzi.
+
+## ⛔ Git workflow — praca na gałęzi odbitej od `main` i sprzątanie (obowiązuje wszystkich agentów)
+
+- **Nigdy nie commituj prosto na `main`** (nadpisuje starsze zapisy „bezpośrednio do main” / „bez branchy”).
+- Każdą zmianę rób na **nowej gałęzi odbitej od aktualnego `main`** (`git fetch origin && git checkout -b <kategoria>/<zadanie> origin/main`, a w repo bez `origin` od lokalnego `main`), tam testuj i commituj, a po zakończeniu scal ją do `main` (`merge`) i wypchnij (`push`).
+- Gdy w tym samym katalogu pracuje inny wątek lub agent, **nie przełączaj gałęzi pod nogami** — utwórz `git worktree add` i zgłoś ścieżkę oraz gałąź Januszowi.
+- **Sprzątanie tymczasowych gałęzi i worktree (decyzja Janusza 7.12.2026):** po scaleniu własnej gałęzi tymczasowej/roboczej do `main` (lub gdy przestaje być potrzebna) **usuwaj ją od razu bez pytania Janusza** (`git worktree remove <ścieżka>` dla czystego worktree + `git branch -d <gałąź>`). Nigdy nie usuwaj `main`, własnego aktywnego `cwd`, brudnych worktree ani cudzych niescalonych gałęzi.
